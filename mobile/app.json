@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "SABER+",
+    "slug": "saber-plus",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "backgroundColor": "#173A67"
+    }
+  }
+}

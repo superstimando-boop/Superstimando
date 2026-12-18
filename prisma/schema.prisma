@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AccountState {
+  INVITED
+  ACTIVE
+  SUSPENDED
+  BLOCKED
+  DELETED
+  RECOVERY
+}
+
+model Account {
+  id           String       @id @default(cuid())
+  name         String
+  identifier   String       @unique
+  passwordHash String
+  role         String       @default("member")
+  state        AccountState @default(INVITED)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  sessions     Session[]
+  invitations  Invitation[] @relation("InvitationOwner")
+}
+
+model Invitation {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  serial    String   @unique
+  recipient String?
+  role      String   @default("member")
+  expiresAt DateTime
+  uses      Int      @default(0)
+  maxUses   Int      @default(1)
+  state     String   @default("created")
+  ownerId   String
+  owner     Account  @relation("InvitationOwner", fields: [ownerId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Session {
+  id             String   @id @default(cuid())
+  accountId      String
+  account        Account  @relation(fields: [accountId], references: [id])
+  device         String?
+  ipAddress      String?
+  authMethod     String
+  startedAt      DateTime @default(now())
+  lastActivityAt DateTime @default(now())
+  expiresAt      DateTime
+  revokedAt      DateTime?
+}
