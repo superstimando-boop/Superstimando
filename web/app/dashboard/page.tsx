@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 export default function DashboardPage() {
@@ -33,7 +34,7 @@ export default function DashboardPage() {
         <h1>Olá, {name}</h1>
         <p>O que deseja fazer hoje?</p>
         <div className="feature-grid">
-          <article className="feature-card"><div className="feature-icon">B</div><h3>Biblioteca</h3><p>Organize conteúdos por cadeira, tema e projeto.</p></article>
+          <Link className="feature-card" href="/library"><article><div className="feature-icon">B</div><h3>Biblioteca</h3><p>Organize conteúdos por cadeira, tema e projeto.</p></article></Link>
           <article className="feature-card"><div className="feature-icon">P</div><h3>Projetos</h3><p>Continue os seus projetos pessoais e coletivos.</p></article>
           <article className="feature-card"><div className="feature-icon">E</div><h3>Aprendizagem</h3><p>Participe em exercícios, jogos e debates.</p></article>
         </div>

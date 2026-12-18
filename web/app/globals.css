@@ -138,6 +138,42 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .feature-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: #edf4fb; color: var(--navy); font-weight: 850; }
 .feature-card h3 { margin: 18px 0 6px; }
 .feature-card p { margin: 0; color: var(--muted); line-height: 1.5; font-size: 14px; }
+.feature-grid a.feature-card { color: inherit; text-decoration: none; }
+
+.app-shell { min-height: 100vh; background: #f3f5f9; }
+.app-header { height: 72px; display: flex; align-items: center; gap: 24px; padding: 0 32px; background: var(--white); border-bottom: 1px solid var(--line); }
+.app-header nav { display: flex; align-items: center; gap: 22px; margin-left: 18px; }
+.app-header nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 700; }
+.app-header nav a.active { color: var(--navy); }
+.header-spacer { flex: 1; }
+.library-main { max-width: 1120px; margin: 0 auto; padding: 42px 32px; }
+.library-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+.library-heading h1 { margin: 0 0 6px; font-size: 34px; letter-spacing: -1.2px; }
+.library-heading p { margin: 0; color: var(--muted); }
+.search-row { display: grid; grid-template-columns: 1fr 180px 180px; gap: 10px; margin-bottom: 22px; }
+.search-row input, .search-row select, .upload-dialog input, .upload-dialog select {
+  height: 48px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); color: var(--ink); padding: 0 13px; outline: none;
+}
+.search-row input:focus, .search-row select:focus, .upload-dialog input:focus, .upload-dialog select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(61,131,197,.10); }
+.content-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.content-card { min-height: 190px; border: 1px solid var(--line); border-radius: 15px; background: var(--white); padding: 18px; display: flex; flex-direction: column; }
+.content-card-top { display: flex; align-items: start; justify-content: space-between; }
+.file-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 11px; background: #edf4fb; color: var(--navy); font-size: 12px; font-weight: 900; }
+.visibility { border-radius: 999px; padding: 5px 8px; background: #eef2f7; color: var(--muted); font-size: 11px; font-weight: 800; }
+.visibility.collective { background: #eaf6ef; color: var(--success); }
+.content-card h3 { margin: 17px 0 5px; font-size: 16px; }
+.content-meta { color: var(--muted); font-size: 12px; line-height: 1.6; }
+.content-actions { margin-top: auto; display: flex; gap: 10px; }
+.content-actions button { border: 0; background: none; color: var(--blue); font-weight: 800; padding: 8px 0; cursor: pointer; }
+.empty-state { grid-column: 1 / -1; border: 1px dashed var(--line); border-radius: 15px; background: var(--white); padding: 52px 20px; text-align: center; color: var(--muted); }
+.upload-overlay { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: rgba(16,45,84,.38); padding: 20px; }
+.upload-dialog { width: min(520px, 100%); border-radius: 18px; background: var(--white); padding: 24px; box-shadow: 0 24px 60px rgba(16,45,84,.22); }
+.upload-dialog h2 { margin: 0 0 18px; }
+.upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.upload-grid .wide { grid-column: 1 / -1; }
+.upload-dialog .field { margin-bottom: 12px; }
+.dialog-actions { display: flex; justify-content: end; gap: 10px; margin-top: 18px; }
+.dialog-actions button { min-width: 110px; }
 
 @media (max-width: 900px) {
   .auth-shell { grid-template-columns: 1fr; }

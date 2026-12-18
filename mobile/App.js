@@ -31,6 +31,13 @@ export default function App() {
   const [code, setCode] = useState("");
   const [serial, setSerial] = useState("");
   const [message, setMessage] = useState("");
+  const [libraryQuery, setLibraryQuery] = useState("");
+
+  const libraryItems = [
+    ["PDF", "Resumo de Fotossíntese", "Biologia · Células", "Coletivo"],
+    ["DOC", "Exercícios de Derivadas", "Matemática · Cálculo", "Privado"],
+    ["PDF", "Mapa de Portugal", "Geografia · Território", "Coletivo"],
+  ].filter((item) => item.join(" ").toLowerCase().includes(libraryQuery.toLowerCase()));
 
   function login() {
     if (!email || password.length < 8) {
@@ -50,6 +57,34 @@ export default function App() {
     setScreen("dashboard");
   }
 
+  if (screen === "library") {
+    return (
+      <SafeAreaView style={styles.safe}>
+        <StatusBar style="dark" />
+        <View style={styles.dashboardHeader}>
+          <View style={styles.mobileBrand}><View style={styles.mobileMark}><Text style={styles.mobileMarkText}>S+</Text></View><Text style={styles.mobileBrandText}>SABER+</Text></View>
+          <Pressable onPress={() => setScreen("dashboard")}><Text style={styles.link}>Fechar</Text></Pressable>
+        </View>
+        <ScrollView contentContainerStyle={styles.dashboardBody}>
+          <Text style={styles.dashboardTitle}>Biblioteca</Text>
+          <Text style={styles.dashboardSubtitle}>Encontre e organize os seus materiais.</Text>
+          <TextInput style={styles.input} value={libraryQuery} onChangeText={setLibraryQuery} placeholder="Pesquisar conteúdos" placeholderTextColor="#98A2B3" />
+          {libraryItems.map(([type, title, meta, visibility]) => (
+            <View key={title} style={styles.featureCard}>
+              <View style={styles.libraryCardTop}>
+                <View style={styles.featureIcon}><Text style={styles.featureIconText}>{type}</Text></View>
+                <View style={styles.visibilityBadge}><Text style={styles.visibilityText}>{visibility}</Text></View>
+              </View>
+              <Text style={styles.featureTitle}>{title}</Text>
+              <Text style={styles.featureText}>{meta}</Text>
+            </View>
+          ))}
+          {!libraryItems.length && <View style={styles.emptyMobile}><Text style={styles.featureText}>Nenhum conteúdo encontrado.</Text></View>}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
   if (screen === "dashboard") {
     return (
       <SafeAreaView style={styles.safe}>
@@ -61,17 +96,21 @@ export default function App() {
         <ScrollView contentContainerStyle={styles.dashboardBody}>
           <Text style={styles.dashboardTitle}>Olá, membro</Text>
           <Text style={styles.dashboardSubtitle}>O que deseja fazer hoje?</Text>
-          {[
-            ["B", "Biblioteca", "Organize conteúdos por cadeira e tema."],
-            ["P", "Projetos", "Continue os seus projetos pessoais e coletivos."],
-            ["E", "Aprendizagem", "Participe em exercícios, jogos e debates."],
-          ].map(([icon, title, text]) => (
-            <View key={title} style={styles.featureCard}>
-              <View style={styles.featureIcon}><Text style={styles.featureIconText}>{icon}</Text></View>
-              <Text style={styles.featureTitle}>{title}</Text>
-              <Text style={styles.featureText}>{text}</Text>
-            </View>
-          ))}
+          <Pressable style={styles.featureCard} onPress={() => setScreen("library")}>
+            <View style={styles.featureIcon}><Text style={styles.featureIconText}>B</Text></View>
+            <Text style={styles.featureTitle}>Biblioteca</Text>
+            <Text style={styles.featureText}>Organize conteúdos por cadeira e tema.</Text>
+          </Pressable>
+          <View style={styles.featureCard}>
+            <View style={styles.featureIcon}><Text style={styles.featureIconText}>P</Text></View>
+            <Text style={styles.featureTitle}>Projetos</Text>
+            <Text style={styles.featureText}>Continue os seus projetos pessoais e coletivos.</Text>
+          </View>
+          <View style={styles.featureCard}>
+            <View style={styles.featureIcon}><Text style={styles.featureIconText}>E</Text></View>
+            <Text style={styles.featureTitle}>Aprendizagem</Text>
+            <Text style={styles.featureText}>Participe em exercícios, jogos e debates.</Text>
+          </View>
         </ScrollView>
       </SafeAreaView>
     );
@@ -188,4 +227,8 @@ const styles = StyleSheet.create({
   featureIconText: { color: colors.navy, fontWeight: "900" },
   featureTitle: { color: colors.ink, fontSize: 18, fontWeight: "850", marginTop: 16 },
   featureText: { color: colors.muted, lineHeight: 21, marginTop: 5 },
+  libraryCardTop: { flexDirection: "row", alignItems: "start", justifyContent: "space-between" },
+  visibilityBadge: { borderRadius: 999, backgroundColor: "#EEF2F7", paddingHorizontal: 9, paddingVertical: 5 },
+  visibilityText: { color: colors.muted, fontSize: 11, fontWeight: "800" },
+  emptyMobile: { borderWidth: 1, borderColor: colors.line, borderRadius: 16, backgroundColor: colors.white, padding: 30, alignItems: "center" },
 });

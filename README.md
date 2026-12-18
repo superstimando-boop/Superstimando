@@ -17,6 +17,7 @@ Fluxos de autenticacao:
 - verificacao em dois fatores;
 - painel inicial autenticado;
 - modo claro e escuro.
+- biblioteca com pesquisa, filtros e carregamento de metadados.
 
 ## Executar a web
 
